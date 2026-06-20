@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Task Manager — organize your day with a beautiful, intuitive to-do app. Add, complete, and track tasks effortlessly." />
+  <title>Smart Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="12" fill="url(#logoGrad)"/>
+          <path d="M12 20.5L17.5 26L28 15" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
+              <stop stop-color="#6366f1"/>
+              <stop offset="1" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>TaskFlow</h1>
+      </div>
+      <p class="tagline">Stay focused. Get things done.</p>
+    </header>
+
+    <!-- Task Input -->
+    <form id="task-form" class="task-input-wrapper" autocomplete="off">
+      <div class="input-group">
+        <input
+          type="text"
+          id="task-input"
+          class="task-input"
+          placeholder="What needs to be done?"
+          maxlength="120"
+          required
+          aria-label="New task description"
+        />
+        <button type="submit" id="add-btn" class="add-btn" aria-label="Add task">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-chip" id="stat-total">
+        <span class="stat-number" id="count-total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-chip stat-pending" id="stat-pending">
+        <span class="stat-number" id="count-pending">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+      <div class="stat-chip stat-done" id="stat-done">
+        <span class="stat-number" id="count-done">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+      <div class="stat-chip stat-progress">
+        <div class="progress-ring-wrapper">
+          <svg class="progress-ring" width="36" height="36" viewBox="0 0 36 36">
+            <circle class="progress-ring-bg" cx="18" cy="18" r="14" />
+            <circle class="progress-ring-fill" id="progress-ring-fill" cx="18" cy="18" r="14" />
+          </svg>
+          <span class="progress-text" id="progress-text">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Tasks -->
+    <section class="task-section" id="pending-section">
+      <div class="section-header">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Pending
+        </h2>
+      </div>
+      <ul id="pending-list" class="task-list" role="list"></ul>
+      <div id="empty-pending" class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.4">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <p>All caught up! No pending tasks.</p>
+      </div>
+    </section>
+
+    <!-- Completed Tasks -->
+    <section class="task-section" id="completed-section">
+      <div class="section-header">
+        <h2>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          Completed
+        </h2>
+        <button id="clear-completed-btn" class="clear-btn" aria-label="Clear all completed tasks" style="display:none;">
+          Clear all
+        </button>
+      </div>
+      <ul id="completed-list" class="task-list" role="list"></ul>
+      <div id="empty-completed" class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.4">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+        </svg>
+        <p>Complete a task to see it here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Built with ❤️ — Your tasks are saved locally</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
